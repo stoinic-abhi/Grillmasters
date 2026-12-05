@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grill Masters – Fast Food, Ellenabad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hind:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16100d;--bg2:#211813;--ink:#fff1dc;--mute:#bba58e;--ember:#ff4a1c;--flame:#ffb703;--line:rgba(255,241,220,.14);--d:'Anton','Impact',sans-serif;--b:'Hind','Segoe UI',sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px;height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--b);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 5vw 12px;background:rgba(22,16,13,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font:26px var(--d);letter-spacing:.03em}.logo b{color:var(--ember);font-weight:400}
+nav div{display:flex;gap:26px;align-items:center}
+nav a.l{color:var(--mute);font-weight:500}nav a.l:hover{color:var(--ink)}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;background:linear-gradient(135deg,var(--ember),var(--flame));color:#1a0c05;font-weight:700;box-shadow:0 10px 30px rgba(255,74,28,.35);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 40px rgba(255,74,28,.55)}
+.btn.o{background:none;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.hero{position:relative;min-height:100vh;display:grid;align-items:center;padding:110px 5vw 60px;overflow:hidden;background:radial-gradient(ellipse at 70% 45%,#4a1c0c 0%,transparent 55%),var(--bg)}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.hero .t{position:relative;z-index:2;max-width:640px;pointer-events:none}
+.hero .t>*{pointer-events:auto}
+.hero h1{font:clamp(64px,13vw,170px)/.88 var(--d);margin:0;text-transform:uppercase;background:linear-gradient(180deg,#fff1dc 20%,var(--flame) 60%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 30px rgba(255,74,28,.35));animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(60px) rotateX(40deg)}}
+.hero .hi{font:400 clamp(20px,3vw,30px) var(--b);margin:18px 0 6px;color:var(--flame);animation:rise 1.2s .25s both}
+.hero p{color:var(--mute);max-width:46ch;animation:rise 1.2s .4s both}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;animation:rise 1.2s .55s both}
+.stats{display:flex;gap:34px;margin-top:38px;animation:rise 1.2s .7s both}
+.stats b{display:block;font:36px var(--d);color:var(--ink)}.stats span{color:var(--mute);font-size:14px}
+.marq{background:var(--ember);color:#1a0c05;overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin:-20px -10px 0;position:relative;z-index:3;padding:12px 0}
+.marq div{display:inline-block;font:28px var(--d);letter-spacing:.04em;animation:mq 28s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 5vw}
+h2{font:clamp(44px,7vw,92px)/.95 var(--d);margin:0 0 14px;text-transform:uppercase}
+.sub{color:var(--mute);max-width:52ch;margin:0 0 44px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.tabs button{font:600 16px var(--b);color:var(--mute);background:var(--bg2);border:1px solid var(--line);padding:10px 22px;border-radius:999px;cursor:pointer;transition:.25s}
+.tabs button[aria-selected=true]{background:var(--ink);color:#1a0c05;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;perspective:1100px}
+.card{position:relative;background:linear-gradient(160deg,#2b1e17,#1c1410);border:1px solid var(--line);border-radius:22px;padding:26px;transform-style:preserve-3d;transition:transform .15s,border-color .3s;overflow:hidden;animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.card:hover{border-color:var(--ember)}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,183,3,.22),transparent 60%);pointer-events:none}
+.card .e{font-size:46px;display:block;transform:translateZ(50px);filter:drop-shadow(0 12px 12px rgba(0,0,0,.5))}
+.card h3{font:26px var(--d);margin:10px 0 4px;letter-spacing:.02em;transform:translateZ(30px)}
+.card p{margin:0 0 16px;color:var(--mute);font-size:15px;transform:translateZ(20px)}
+.card .pr{display:flex;justify-content:space-between;align-items:center;font:700 20px var(--b);color:var(--flame);transform:translateZ(30px)}
+.tag{font:600 12px var(--b);padding:3px 10px;border-radius:99px;background:rgba(255,74,28,.18);color:var(--ember)}
+.tag.v{background:rgba(90,200,90,.16);color:#7fd67f}
+.combo{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:linear-gradient(120deg,var(--ember),#c2200a);border-radius:34px;padding:60px 5vw;margin:0 5vw;position:relative;overflow:hidden;color:#fff7ea}
+.combo h2{color:#fff7ea}.combo .big{font:clamp(100px,18vw,230px)/.9 var(--d);color:var(--flame);text-shadow:0 10px 0 rgba(0,0,0,.25);transform:rotate(-4deg)}
+.combo .btn{background:#16100d;color:var(--ink);box-shadow:none}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.rev blockquote{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:28px;font-size:19px}
+.rev cite{display:block;margin-top:14px;color:var(--flame);font-style:normal;font-size:15px}
+.rate{display:flex;align-items:center;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+.rate b{font:84px/1 var(--d);color:var(--flame)}.stars{color:var(--flame);font-size:26px;letter-spacing:4px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.info div{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:28px}
+.info h3{font:24px var(--d);margin:0 0 8px;color:var(--flame)}.info p{margin:0;color:var(--mute)}
+.info a{color:var(--ink);font-weight:700}
+footer{text-align:center;padding:70px 5vw 50px;border-top:1px solid var(--line);color:var(--mute)}
+footer .logo{font-size:60px;color:var(--ink)}
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30}
+@media(max-width:760px){nav a.l{display:none}nav .btn{padding:9px 16px;font-size:14px}.logo{font-size:22px}.hero{display:flex;flex-direction:column;min-height:0;padding:92px 6vw 0}.hero .t{max-width:100%}#gl{position:relative;inset:auto;display:block;order:2;width:100%;height:360px;margin-top:10px}.stats{flex-wrap:wrap;gap:14px 26px}.stats b{font-size:28px}section{padding:70px 6vw}.tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-6vw;padding-bottom:6px}.tabs button{flex:none}.combo{grid-template-columns:1fr;margin:0 3vw;padding:40px 6vw;gap:10px;text-align:center}.combo .big{font-size:110px}.rate b{font-size:64px}footer{padding-bottom:100px}footer .logo{font-size:38px}.fab{right:12px;padding:11px 18px}.marq{margin-top:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+button.btn{border:0;cursor:pointer;font:700 16px var(--b)}
+#pg{position:fixed;top:0;left:0;height:3px;width:0;z-index:70;background:linear-gradient(90deg,var(--ember),var(--flame))}
+.chip{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 14px;border-radius:99px;background:rgba(255,241,220,.08);border:1px solid var(--line);font-size:14px;animation:rise 1.2s .15s both}
+.chip:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,#7fd67f);box-shadow:0 0 10px var(--c,#7fd67f)}
+.bs{position:absolute;top:16px;right:16px;z-index:2;background:var(--flame);color:#1a0c05}
+#pre{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-content:center;text-align:center;transition:opacity .8s,visibility .8s}
+#pre.x{opacity:0;visibility:hidden}
+#pre b{font:clamp(48px,12vw,150px)/1 var(--d);background:linear-gradient(90deg,var(--ember),var(--flame),var(--ink),var(--flame),var(--ember));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 1.6s linear infinite}
+@keyframes sh{to{background-position:-300% 0}}
+#pre i{display:block;height:4px;margin-top:18px;border-radius:9px;background:linear-gradient(90deg,var(--ember),var(--flame));animation:ld 1.3s ease-out both}
+@keyframes ld{from{width:0}to{width:100%}}
+.add{font:700 14px var(--b);color:#1a0c05;background:var(--flame);border:0;border-radius:99px;padding:8px 16px;cursor:pointer;transition:transform .2s,background .2s}
+.add:hover{transform:scale(1.08);background:var(--ember)}
+.bump{animation:bp .5s}@keyframes bp{40%{transform:scale(1.25) rotate(-6deg)}}
+#cn{background:#16100d;color:var(--flame);border-radius:99px;padding:0 9px;margin-left:6px}
+#cart{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:60;background:rgba(28,20,16,.96);backdrop-filter:blur(20px);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top,0px)) 24px calc(20px + env(safe-area-inset-bottom,0px))}
+#cart.o{transform:none}
+.ch{display:flex;justify-content:space-between;align-items:center}.ch h3{font:34px var(--d);margin:0}.ch button{background:none;border:1px solid var(--line);color:var(--ink);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:16px}
+#cl{list-style:none;margin:18px 0;padding:0;overflow:auto;flex:1}
+#cl li{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+#cl small{display:block;color:var(--mute);font-size:13px}#cl .em{color:var(--mute);border:0}
+.q{display:flex;align-items:center;gap:12px;font-weight:700}.q button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;font-size:16px}
+.cf{display:grid;gap:10px;text-align:center}.tot{display:flex;justify-content:space-between;font-size:20px;margin-bottom:6px}.tot b{font:34px var(--d);color:var(--flame)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;perspective:1200px}
+.fl{height:260px;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.fl:hover,.fl:focus-visible{transform:rotateY(180deg)}
+.fl>div{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;display:grid;place-content:center;text-align:center;padding:26px;border:1px solid var(--line)}
+.fl .f{background:linear-gradient(160deg,#2b1e17,#1c1410)}.fl .f span{font-size:64px}.fl .f h3{font:30px var(--d);margin:8px 0 0}
+.fl .k{transform:rotateY(180deg);background:linear-gradient(135deg,var(--ember),var(--flame));color:#1a0c05;font-weight:700;font-size:18px}
+@media(hover:none){.fl{height:auto}.fl:hover{transform:none}.fl>div{position:relative;backface-visibility:visible}.fl .k{transform:none;margin-top:10px;padding:20px;font-size:16px}}
+</style>
+<meta name="description" content="Grill Masters, Ellenabad: pizza, burgers, white sauce pasta, wraps and mojitos. Dine-in, takeaway and free home delivery. Call 091699 02020.">
+<meta name="theme-color" content="#16100d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FastFoodRestaurant","name":"Grill Masters","telephone":"+919169902020","priceRange":"₹200–400","servesCuisine":["Fast food","Pizza","Burgers","Pasta"],"address":{"@type":"PostalAddress","streetAddress":"FCI Rd","addressLocality":"Ellenabad","addressRegion":"Haryana","postalCode":"125102","addressCountry":"IN"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.3","reviewCount":"353"},"sameAs":["https://www.instagram.com/grillmasters.ellenabad"]}</script>
+</head>
+<body>
+<div id="pg"></div><div id="pre"><div><b>GRILL MASTERS</b><i></i></div></div>
+<nav><a class="logo" href="#top">GRILL <b>MASTERS</b></a><div><a class="l" href="#menu">Menu</a><a class="l" href="#combo">Combo</a><a class="l" href="#reviews">Reviews</a><a class="l" href="#visit">Visit</a><a class="btn" href="tel:+919169902020">Call to order</a></div></nav>
+
+<header class="hero" id="top">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="t">
+<div class="hi">ग्रिल मास्टर्स · Ellenabad’s fast food joint</div>
+<div class="chip" id="chip"></div>
+<h1>Grill<br>Masters</h1>
+<p>Cheese-pull pizzas, stacked burgers, creamy white sauce pasta and mojitos that taste like summer. Fresh off the grill, every time.</p>
+<div class="cta"><a class="btn" href="#menu">Explore the menu</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Grill+Masters+FCI+Rd+Ellenabad" target="_blank" rel="noopener">Get directions</a></div>
+<div class="stats"><div><b>4.3★</b><span>353 Google reviews</span></div><div><b>₹200–400</b><span>per person</span></div><div><b>10 PM</b><span>closing time</span></div></div>
+</div>
+</header>
+
+<div class="marq"><div id="mq"></div></div>
+
+<section id="menu">
+<h2 class="rv">The menu</h2>
+<p class="sub rv">Pick a category. Dine in, take away or get it delivered to your door. Prices are indicative; ask at the counter for today's rates.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<div class="combo rv" id="combo">
+<div><h2>Combo bag</h2><p style="font-size:20px;margin:0 0 24px">Make it a combo. One bag, a full bite, a price that stays friendly.</p><a class="btn" href="tel:+919169902020">Order a combo bag</a></div>
+<div class="big">₹70</div>
+</div>
+
+<section id="why">
+<h2 class="rv">Your way</h2>
+<p class="sub rv">Hover or tap a card to flip it.</p>
+<div class="why rv">
+<div class="fl" tabindex="0"><div class="f"><span>🍽️</span><h3>Dine-in</h3></div><div class="k">Cozy seats, good vibes and food straight from the grill to your table.</div></div>
+<div class="fl" tabindex="0"><div class="f"><span>🛍️</span><h3>Takeaway</h3></div><div class="k">Order, grab and go. Pack a ₹70 combo bag for the road.</div></div>
+<div class="fl" tabindex="0"><div class="f"><span>🛵</span><h3>Delivery</h3></div><div class="k">No-contact home delivery across Ellenabad. Call 091699 02020.</div></div>
+</div>
+</section>
+
+<section id="reviews">
+<h2 class="rv">People talk</h2>
+<div class="rate rv"><b>4.3</b><div><div class="stars" aria-label="4.3 out of 5">★★★★☆</div><span style="color:var(--mute)">from 353 Google reviews</span></div></div>
+<div class="rev">
+<blockquote class="rv">Good service and good atmosphere. Food quality was very good 😊<cite>Google review</cite></blockquote>
+<blockquote class="rv">Tried the white sauce pasta and paneer wrap, and both were absolutely delicious!<cite>Google review</cite></blockquote>
+<blockquote class="rv">Mast pizza tha.<cite>Google review</cite></blockquote>
+</div>
+</section>
+
+<section id="visit" style="padding-top:20px">
+<h2 class="rv">Come hungry</h2>
+<div class="info rv">
+<div><h3>Find us</h3><p>FCI Rd, Ellenabad, Haryana 125102<br>Plus code CMX6+9C</p><p style="margin-top:12px"><a href="https://www.google.com/maps/search/?api=1&query=Grill+Masters+FCI+Rd+Ellenabad" target="_blank" rel="noopener">Open in Maps</a></p></div>
+<div><h3>Hours</h3><p>Closes at 10 PM.<br>Dine-in, takeaway and no-contact delivery.</p></div>
+<div><h3>Call</h3><p><a href="tel:+919169902020">091699 02020</a><br>Free home delivery available.</p></div>
+<div><h3>Follow</h3><p><a href="https://www.instagram.com/grillmasters.ellenabad" target="_blank" rel="noopener">@grillmasters.ellenabad</a><br>New dishes and offers first.</p></div>
+</div>
+</section>
+
+<footer><div class="logo">GRILL MASTERS</div><p>Taste &amp; Health Wrapped Together · Ellenabad, Haryana</p></footer>
+<button class="btn fab" id="fab" aria-label="Open your bag">🛍 Bag <span id="cn">0</span></button>
+<aside id="cart" aria-label="Your bag"><div class="ch"><h3>Your bag</h3><button id="cx" aria-label="Close bag">✕</button></div><ul id="cl"></ul><div class="cf"><div class="tot"><span>Total</span><b id="ct">₹0</b></div><a class="btn" id="wa" target="_blank" rel="noopener">Order on WhatsApp</a><a class="btn o" href="tel:+919169902020">Call 091699 02020</a></div></aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const M={
+"Pizza":[["🍕","Corn Pizza","Sweet corn, mozzarella, herbs on a crisp base.",149,"v"],["🍕","Paneer Tikka Pizza","Smoky paneer, onion, capsicum, tikka drizzle.",189,"v"],["🍕","Farmhouse Pizza","Mushroom, olives, tomato, jalapeño, extra cheese.",199,"v"],["🍕","Cheese Burst Pizza","Molten cheese inside the crust. Pull and stretch.",229,"v"]],
+"Burgers":[["🍔","Junior Burger","Crunchy patty, fresh lettuce, house sauce.",49,"v"],["🍔","Grill Masters Burger","Our signature double patty with melted cheese.",129,"v"],["🍔","Paneer Zinger","Crispy paneer slab, spicy mayo, onions.",109,"v"],["🍔","Cheese Loaded Burger","Two cheese layers on a toasted bun.",99,"v"]],
+"Pasta":[["🍝","White Sauce Pasta","Creamy, garlicky and loved by reviewers.",129,"v"],["🍝","Red Sauce Pasta","Tangy tomato sauce with Italian herbs.",119,"v"],["🍝","Mix Sauce Pasta","The best of both sauces in one bowl.",139,"v"]],
+"Wraps & Sides":[["🌯","Paneer Wrap","Tandoori paneer, crunchy veggies, mint mayo.",89,"v"],["🥖","Garlic Bread","Buttery, toasty, loaded with garlic.",79,"v"],["🍟","Peri Peri Fries","Hot, salty and dusted with peri peri.",69,"v"],["🥪","Grilled Sandwich","Veg stuffed, grilled till golden.",69,"v"]],
+"Drinks":[["🍹","Virgin Mojito","Mint, lime and fizz over crushed ice.",79,"v"],["🥤","Malt Mojito","Our twist with a malty finish.",89,"v"],["🧋","Cold Coffee","Thick, chilled and creamy.",79,"v"],["🍓","Strawberry Shake","Real fruit blended with ice cream.",99,"v"]]};
+const BS=new Set(['Corn Pizza','Junior Burger','Virgin Mojito','White Sauce Pasta','Malt Mojito','Garlic Bread']);
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
+function show(k){
+ [...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+ grid.innerHTML=M[k].map((x,i)=>`<article class="card" style="animation-delay:${i*70}ms">${BS.has(x[1])?'<span class="tag bs">Popular</span>':''}<span class="e">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p><div class="pr"><span>₹${x[3]}</span><button class="add" data-k="${k}" data-i="${i}">Add +</button></div></article>`).join('');
+ grid.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`rotateY(${(x-.5)*16}deg) rotateX(${(.5-y)*16}deg) scale(1.03)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+  c.addEventListener('pointerleave',()=>c.style.transform='');
+ });
+}
+Object.keys(M).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.dataset.k=k;b.setAttribute('role','tab');b.onclick=()=>show(k);tabs.appendChild(b)});
+show('Pizza');
+const w=['Pizza','Burger','White Sauce Pasta','Mojito','Garlic Bread','Combo Bag ₹70','Paneer Wrap','Free Home Delivery'];
+const s=w.map(x=>x+' &nbsp;🔥&nbsp; ').join('');document.getElementById('mq').innerHTML=s+s;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+const cart={},price={};Object.values(M).flat().forEach(x=>price[x[1]]=x[3]);
+const cd=document.getElementById('cl'),ct=document.getElementById('ct'),cn=document.getElementById('cn'),wa=document.getElementById('wa'),dr=document.getElementById('cart'),fb=document.getElementById('fab');
+function draw(){const ks=Object.keys(cart);let t=0,n=0;
+cd.innerHTML=ks.length?ks.map(k=>{t+=price[k]*cart[k];n+=cart[k];return `<li><span>${k}<small>₹${price[k]} each</small></span><span class="q"><button data-d="-1" data-n="${k}" aria-label="Remove one ${k}">−</button>${cart[k]}<button data-d="1" data-n="${k}" aria-label="Add one ${k}">+</button></span></li>`}).join(''):'<li class="em">Your bag is empty. Add something tasty from the menu.</li>';
+ct.textContent='₹'+t;cn.textContent=n;wa.style.display=n?'':'none';
+wa.href='https://wa.me/919169902020?text='+encodeURIComponent('Hi Grill Masters! I want to order:\n'+ks.map(k=>cart[k]+' x '+k).join('\n')+'\nTotal: ₹'+t)}
+grid.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const x=M[b.dataset.k][b.dataset.i];cart[x[1]]=(cart[x[1]]||0)+1;draw();b.textContent='Added ✓';setTimeout(()=>b.textContent='Add +',900);fb.classList.remove('bump');void fb.offsetWidth;fb.classList.add('bump')});
+cd.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const k=b.dataset.n;cart[k]+=+b.dataset.d;if(cart[k]<=0)delete cart[k];draw()});
+fb.onclick=()=>dr.classList.toggle('o');document.getElementById('cx').onclick=()=>dr.classList.remove('o');
+draw();
+const chip=document.getElementById('chip'),pgb=document.getElementById('pg');
+(function(){const h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Kolkata'}).format(new Date());const o=h>=11&&h<22;chip.textContent=o?'Open now · closes 10 PM':'Closed right now · closes 10 PM daily';if(!o)chip.style.setProperty('--c','#ff6a4a')})();
+addEventListener('scroll',()=>{pgb.style.width=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100+'%'},{passive:true});
+const pre=document.getElementById('pre'),hide=()=>pre.classList.add('x');addEventListener('load',()=>setTimeout(hide,1400));setTimeout(hide,3500);
+// 3D pizza scene
+try{
+const cv=document.getElementById('gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,100);C.position.set(0,0,9);
+S.add(new THREE.AmbientLight(0xffd9b0,.7));
+const L=new THREE.PointLight(0xff6a2a,2.2,40);L.position.set(4,6,6);S.add(L);
+const L2=new THREE.PointLight(0xffb703,1.2,30);L2.position.set(-6,2,4);S.add(L2);
+const P=new THREE.Group(),mat=(c,r=.7)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const crust=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.5,.3,64),mat(0xc9822f));P.add(crust);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(2.4,.2,16,64),mat(0xd9923a));rim.rotation.x=Math.PI/2;rim.position.y=.12;P.add(rim);
+const ch=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,.12,64),mat(0xffc533,.35));ch.position.y=.18;P.add(ch);
+const pep=mat(0xc2260f,.45),grn=mat(0x3f9c3a),olv=mat(0x1b1b1b,.4);
+for(let i=0;i<14;i++){const a=i*2.4,r=.35+Math.sqrt(i/14)*1.7;const m=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.08,24),pep);m.position.set(Math.cos(a)*r,.28,Math.sin(a)*r);P.add(m)}
+for(let i=0;i<16;i++){const a=i*1.9+1,r=.4+Math.sqrt(i/16)*1.7;const m=new THREE.Mesh(new THREE.TorusGeometry(.12,.04,8,14),i%2?olv:grn);m.rotation.x=Math.PI/2;m.position.set(Math.cos(a)*r,.3,Math.sin(a)*r);P.add(m)}
+const cut=mat(0x8a5a1c);for(let i=0;i<4;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(4.4,.02,.03),cut);l.position.y=.25;l.rotation.y=i*Math.PI/4;P.add(l)}
+P.rotation.x=.75;S.add(P);
+const B=new THREE.Group(),bm=new THREE.SphereGeometry(1.3,32,16,0,Math.PI*2,0,Math.PI/2);
+const top=new THREE.Mesh(bm,mat(0xd98a2b,.5));top.position.y=.55;B.add(top);
+const pat=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.3,.35,32),mat(0x4a2411,.9));pat.position.y=.15;B.add(pat);
+const chs=new THREE.Mesh(new THREE.CylinderGeometry(1.45,1.45,.08,4),mat(0xffc533,.35));chs.rotation.y=Math.PI/4;chs.position.y=.38;B.add(chs);
+const lt=new THREE.Mesh(new THREE.TorusGeometry(1.3,.12,8,32),mat(0x4fae3f));lt.rotation.x=Math.PI/2;lt.position.y=-.08;B.add(lt);
+const bot=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.2,.3,32),mat(0xc9822f,.5));bot.position.y=-.35;B.add(bot);
+for(let i=0;i<14;i++){const a=Math.random()*6.28,r=Math.random()*.75,s=new THREE.Mesh(new THREE.SphereGeometry(.05,6,6),mat(0xfff1dc));s.position.set(Math.cos(a)*r,.55+Math.sqrt(Math.max(0,1.69-r*r)),Math.sin(a)*r);s.scale.y=.5;B.add(s)}
+B.rotation.x=.3;S.add(B);
+const N=500,pos=new Float32Array(N*3),sp=[];
+for(let i=0;i<N;i++){pos.set([(Math.random()-.5)*20,(Math.random()-.5)*12,(Math.random()-.5)*10],i*3);sp.push(.01+Math.random()*.03)}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+S.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xff7a30,size:.07,transparent:true,opacity:.85})));
+let mx=0,my=0,sy=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+addEventListener('scroll',()=>sy=scrollY);
+function fit(){const w=cv.clientWidth,H=cv.clientHeight;R.setSize(w,H,false);C.aspect=w/H;C.updateProjectionMatrix();const m=w<760;P.position.set(m?0:3.2,0,0);P.scale.setScalar(m?.7:1);B.position.set(m?-1.7:1,m?-1.8:-2.6,2);B.scale.setScalar(m?.42:.7)}
+fit();addEventListener('resize',fit);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function loop(t){
+ P.rotation.y+=still?0:.006;P.rotation.z=mx*.35;P.rotation.x=.75+my*.3-sy*.0006;
+ P.position.y=Math.sin(t/900)*.18;
+ const a=pg.attributes.position;for(let i=0;i<N;i++){let y=a.getY(i)+sp[i];if(y>6)y=-6;a.setY(i,y)}a.needsUpdate=true;
+ B.rotation.y-=still?0:.01;B.position.y+=Math.sin(t/700)*.004;L.position.x=4+mx*8;
+R.render(S,C);requestAnimationFrame(loop)})(0);
+}catch(e){document.getElementById('gl').style.display='none'}
+</script>
+</body>
+</html>
